@@ -1,0 +1,58 @@
+digraph ROS2System {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor="#e8f0fe", fontname="Helvetica"];
+
+  subgraph cluster_sensing {
+    label="Sensing";
+    sensor_sim [label="sensor_sim\nrealsense_sim_node\nPublishes RGB + Depth + CameraInfo", fillcolor="#cfe9ff"];
+  }
+
+  subgraph cluster_depth {
+    label="Depth";
+    depth_estimator [label="depth_estimator\ndepth_estimator_node\nRefines/Synthesizes Depth", fillcolor="#cfe9ff"];
+  }
+
+  subgraph cluster_perception {
+    label="Perception";
+    perception_stack [label="perception_stack\nperception_node\nOccupancy + Obstacles + Markers", fillcolor="#cfe9ff"];
+  }
+
+  subgraph cluster_slam {
+    label="SLAM/VO";
+    slam_sim [label="slam_sim\nslam_node\nPose/Odom/Path + TF", fillcolor="#cfe9ff"];
+  }
+
+  subgraph cluster_vlm {
+    label="VLM + Control";
+    vlm_obstacle_manager [label="vlm_obstacle_manager\nvlm_obstacle_node\nClassify + Avoidance (cmd_vel)", fillcolor="#cfe9ff"];
+    mobility_controller [label="mobility_controller\nmobility_controller_node\nLogs cmd_vel", fillcolor="#cfe9ff"];
+  }
+
+  subgraph cluster_bringup {
+    label="Bringup + Viz";
+    bringup [label="slam_system_bringup\nlaunch (bringup + rviz)", fillcolor="#ffd27f"];
+    rviz2 [label="rviz2\nTF + Occupancy + Path + Images", fillcolor="#ffd27f"];
+    robot_state_publisher [label="robot_state_publisher\nURDF: minimal.urdf", fillcolor="#ffd27f"];
+  }
+
+  // Topics (edges)
+  sensor_sim -> depth_estimator [label="/camera/color/image_raw\n/camera/depth/image_rect_raw\n/camera/color/camera_info", color="#2b7de9"];
+  depth_estimator -> perception_stack [label="/perception/depth_refined", color="#2b7de9"];
+  perception_stack -> vlm_obstacle_manager [label="/perception/obstacles\n/visualization markers", color="#2b7de9"];
+  slam_sim -> rviz2 [label="/slam/pose\n/slam/odom\n/slam/path", color="#2b7de9"];
+  vlm_obstacle_manager -> mobility_controller [label="/cmd_vel", color="#2b7de9"];
+
+  // TF dependencies
+  slam_sim -> robot_state_publisher [label="TF: map->base_link\nstatic base_link->camera_*", color="#34a853"];
+  robot_state_publisher -> rviz2 [label="TF: URDF frames", color="#34a853"];
+
+  // Launch orchestration
+  bringup -> sensor_sim [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> depth_estimator [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> perception_stack [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> slam_sim [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> vlm_obstacle_manager [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> mobility_controller [style=dashed, label="launch" color="#fb8c00"];
+  bringup -> robot_state_publisher [style=dashed, label="launch (rviz)" color="#fb8c00"];
+  bringup -> rviz2 [style=dashed, label="launch (rviz)" color="#fb8c00"];
+}

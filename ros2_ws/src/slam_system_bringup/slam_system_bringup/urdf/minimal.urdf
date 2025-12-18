@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot name="sim_bot">
+  <link name="base_link" />
+  <link name="camera_link" />
+  <link name="camera_color_optical_frame" />
+  <link name="camera_depth_optical_frame" />
+
+  <!-- Base to camera mount -->
+  <joint name="base_to_camera" type="fixed">
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <origin xyz="0.1 0.0 0.2" rpy="0 0 0" />
+  </joint>
+
+  <!-- Camera optical frames per REP 103: x-right, y-down, z-forward -->
+  <joint name="camera_to_color_optical" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_color_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963" />
+  </joint>
+
+  <joint name="camera_to_depth_optical" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_depth_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963" />
+  </joint>
+</robot>

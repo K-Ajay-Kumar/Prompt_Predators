@@ -1,0 +1,55 @@
+# RViz2 config for simulated SLAM+Perception
+Visualization Manager:
+  Class: ""
+  Fixed Frame: map
+  Displays:
+    - Name: Grid
+      Class: rviz_default_plugins/Grid
+      Enabled: true
+      Cell Size: 0.5
+    - Name: TF
+      Class: rviz_default_plugins/TF
+      Enabled: true
+      Show Names: true
+    - Name: Occupancy
+      Class: rviz_default_plugins/Map
+      Enabled: true
+      Topic: /perception/occupancy
+      Alpha: 0.8
+    - Name: Obstacles
+      Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Topic: /perception/markers
+    - Name: VLM Obstacles
+      Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Topic: /vlm/markers
+    - Name: SLAM Path
+      Class: rviz_default_plugins/Path
+      Enabled: true
+      Topic: /slam/path
+      Buffer Length: 1000
+      Line Style: Lines
+      Line Width: 0.03
+      Color: 0;255;255
+    - Name: SLAM Pose
+      Class: rviz_default_plugins/Pose
+      Enabled: true
+      Topic: /slam/pose
+    - Name: Camera RGB
+      Class: rviz_default_plugins/Image
+      Enabled: true
+      Topic: /camera/color/image_raw
+    - Name: Depth Refined
+      Class: rviz_default_plugins/Image
+      Enabled: true
+      Topic: /perception/depth_refined
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 15
+      Pitch: 0.5
+      Yaw: 0.0

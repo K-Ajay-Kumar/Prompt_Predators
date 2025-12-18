@@ -1,0 +1,20 @@
+digraph system_design {
+    rankdir=LR;
+    node [shape=box];
+
+    sensor_sim [label="sensor_sim\n(RGB+Depth Image)"];
+    depth_estimator [label="depth_estimator\n(Refined Depth)"];
+    depthimage_to_laserscan [label="depthimage_to_laserscan\n(Depth→LaserScan)"];
+    slam_toolbox [label="slam_toolbox\n(SLAM/Mapping)"];
+    perception_stack [label="perception_stack\n(Occupancy/Obstacles)"];
+    vlm_obstacle_manager [label="vlm_obstacle_manager\n(YOLO/Obstacles)"];
+    rviz [label="RViz\n(Visualization)"];
+
+    sensor_sim -> depth_estimator [label="/camera/color/image_raw\n/camera/depth/image_rect_raw"];
+    depth_estimator -> perception_stack [label="/perception/depth_refined"];
+    depth_estimator -> depthimage_to_laserscan [label="/perception/depth_refined"];
+    depthimage_to_laserscan -> slam_toolbox [label="/scan"];
+    slam_toolbox -> rviz [label="/map, /slam/path, /slam/pose"];
+    perception_stack -> rviz [label="/perception/occupancy, /perception/markers, /perception/image_output"];
+    vlm_obstacle_manager -> rviz [label="/vlm/markers, /vlm/image_output"];
+}

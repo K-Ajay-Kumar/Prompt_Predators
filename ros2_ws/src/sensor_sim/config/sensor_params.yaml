@@ -1,0 +1,8 @@
+sensor_sim:
+  ros__parameters:
+    width: 640
+    height: 480
+    fps: 10
+    max_depth_mm: 2500
+    scene_seed: 42
+    video_path: "/home/kyx1kor/Prompt_Predators/testing_videos/Robot_Campus_Walk_Navigation.mp4"  # optional: path to video file; when set, RGB is sourced from this video

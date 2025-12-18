@@ -1,0 +1,4 @@
+depth_estimator:
+  ros__parameters:
+    blur_kernel: 5
+    synth_from_rgb: false

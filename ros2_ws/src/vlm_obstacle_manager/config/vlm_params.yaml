@@ -1,0 +1,40 @@
+
+vlm_obstacle_manager:
+  ros__parameters:
+    vlm_enable: true
+    vlm_provider: 'yolo'
+    vlm_model: 'yolo11m.pt'
+    max_crops_per_frame: 8
+    crop_size_px: 96
+    classification_interval_ms: 1000
+    verbose: true
+    strict_mode: true
+    classification_strategy: 'per_crop'
+    yolo_conf_threshold: 0.25
+    yolo_iou_threshold: 0.45
+    yolo_use_raw_labels: true
+    yolo_upscale_factor: 2
+    yolo_use_clahe: true
+    yolo_match_radius_px: 80
+    debug_periodic_detection: true
+    debug_period_s: 1.0
+
+vlm_obstacle_node:
+  ros__parameters:
+    vlm_enable: true
+    vlm_provider: 'yolo'
+    vlm_model: 'yolo11m.pt'
+    max_crops_per_frame: 8
+    crop_size_px: 96
+    classification_interval_ms: 1000
+    verbose: true
+    strict_mode: true
+    classification_strategy: 'per_crop'
+    yolo_conf_threshold: 0.25
+    yolo_iou_threshold: 0.45
+    yolo_use_raw_labels: true
+    yolo_upscale_factor: 2
+    yolo_use_clahe: true
+    yolo_match_radius_px: 80
+    debug_periodic_detection: true
+    debug_period_s: 1.0

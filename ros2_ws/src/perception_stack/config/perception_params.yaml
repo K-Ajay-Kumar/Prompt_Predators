@@ -1,0 +1,6 @@
+perception_stack:
+  ros__parameters:
+    grid_resolution: 0.1  # meters per cell
+    grid_width: 50        # number of cells
+    grid_height: 50       # number of cells
+    depth_threshold_mm: 900

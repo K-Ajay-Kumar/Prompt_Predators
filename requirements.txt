@@ -1,0 +1,32 @@
+# Minimal requirements for ROS2 Python perception/navigation stack
+# Core numerics and vision
+numpy==1.24
+opencv-python
+addict
+PyYAML
+matplotlib
+
+# Deep learning frameworks
+torch
+torchvision
+ultralytics
+tqdm
+pillow
+
+# Depth / sensors
+pyrealsense2
+
+# ROS 2 Python client library
+rclpy
+
+# ROS 2 message packages
+sensor-msgs
+std-msgs
+geometry-msgs
+nav-msgs
+visualization-msgs
+
+
+# Geometry & scientific utils (commonly needed by perception/planning)
+scipy
+shapely
