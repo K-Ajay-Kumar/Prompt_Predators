@@ -2,10 +2,10 @@
 
 **Team Members:**
 
-- Ajay Kumar Krishnaiahgari (MS/EMT3-XC)
-- Adbhutha Reddy Chinnarappagari (MS/EBW1-SWC)
-- Ponnam Sairam (MS/EMT3-XC)
-- Venkata Akhila Bhanavathu (MS/EMC6-SWC)
+- Ajay Kumar Krishnaiahgari
+- Adbhutha Reddy Chinnarappagari
+- Ponnam Sairam
+- Venkata Akhila Bhanavathu
 
 ## Project Folder Structure
 
